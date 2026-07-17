@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAXHOST — Premium Haxball Room Hosting for YU Futsal</title>
+<meta name="description" content="HAXHOST provides 24/7 always-online Haxball room hosting for the YU Futsal community. Choose your EU server location, get instant admin control, live stats and zero downtime — from €10/month.">
+<meta name="keywords" content="haxball hosting, YU Futsal, haxball room, game server hosting, haxball bot">
+<meta name="author" content="HAXHOST">
+
+<!-- Open Graph -->
+<meta property="og:title" content="HAXHOST — Your Room. Always Online.">
+<meta property="og:description" content="Premium 24/7 Haxball room hosting for YU Futsal. Four EU server locations, instant admin, live stats. From €10/month.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HAXHOST — 24/7 Haxball room hosting for YU Futsal">
+<meta property="og:site_name" content="HAXHOST">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HAXHOST — Your Room. Always Online.">
+<meta name="twitter:description" content="Premium 24/7 Haxball room hosting for YU Futsal. Four EU server locations, instant admin, live stats. From €10/month.">
+<meta name="twitter:image" content="og-image.png">
+
+<!-- Preconnect for performance -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+<link rel="stylesheet" href="style.css">
+
+<!-- PayPal JS SDK — powers the in-page checkout modal. Replace
+     PASTE_YOUR_PAYPAL_CLIENT_ID_HERE with your real PayPal Client ID
+     (Developer Dashboard → Apps & Credentials). Currency is EUR to match
+     the site's pricing; change if needed. -->
+<script src="https://www.paypal.com/sdk/js?client-id=PASTE_YOUR_PAYPAL_CLIENT_ID_HERE&currency=EUR&intent=capture" defer></script>
+</head>
+<body>
+
+<!-- ============ PRELOADER ============ -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-inner">
+    <div class="preloader-logo">HAX<span>HOST</span></div>
+    <div class="preloader-bar"><span></span></div>
+    <p class="preloader-text">ESTABLISHING CONNECTION<span class="dots">...</span></p>
+  </div>
+</div>
+
+<!-- ============ CUSTOM CURSOR ============ -->
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<!-- ============ AMBIENT BACKGROUND LAYERS ============ -->
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
+<div class="grid-overlay" aria-hidden="true"></div>
+
+<!-- ============ TOAST CONTAINER ============ -->
+<div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+<!-- ============ SKIP LINK ============ -->
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<!-- ============ HEADER / NAV ============ -->
+<header class="site-header" id="siteHeader">
+  <nav class="navbar" aria-label="Primary">
+    <a href="#top" class="brand" aria-label="HAXHOST home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M14 2 L25 8 V20 L14 26 L3 20 V8 Z" stroke="url(#navGrad)" stroke-width="1.6"/>
+          <path d="M14 8 L19 11 V17 L14 20 L9 17 V11 Z" fill="url(#navGrad)" opacity="0.85"/>
+          <defs>
+            <linearGradient id="navGrad" x1="0" y1="0" x2="28" y2="28">
+              <stop offset="0" stop-color="#a78bfa"/>
+              <stop offset="1" stop-color="#38bdf8"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
+      <span class="brand-name">HAX<span>HOST</span></span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#features">What You Get</a></li>
+      <li><a href="#locations">Locations</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a class="btn btn-ghost nav-discord" href="https://discord.gg/vzhsUKkSJF" target="_blank" rel="noopener">Discord</a>
+      <a class="btn btn-glow" href="#pricing">Rent a Room</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="hero-bg-orb orb-1" aria-hidden="true"></div>
+    <div class="hero-bg-orb orb-2" aria-hidden="true"></div>
+
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>ХАКС ХОСТ · BUILT FOR YU FUTSAL</p>
+        <h1 class="hero-title">Your room.<br><span class="text-gradient">Always online.</span></h1>
+        <p class="hero-subtitle">HAXHOST keeps your Haxball room running 24 hours a day, 7 days a week — full bot administration, live player stats, and settings exactly the way you want them. No server dropping mid-match.</p>
+
+        <div class="hero-cta">
+          <a href="#pricing" class="btn btn-glow btn-lg ripple">
+            Rent a Room
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <a href="https://discord.gg/vzhsUKkSJF" target="_blank" rel="noopener" class="btn btn-outline btn-lg ripple">
+            Join Discord
+          </a>
+        </div>
+
+        <div class="hero-stats" role="list">
+          <div class="stat" role="listitem">
+            <span class="stat-number" data-count="24" data-suffix="/7">0</span>
+            <span class="stat-label">Bot online</span>
+          </div>
+          <div class="stat" role="listitem">
+            <span class="stat-number" data-count="4">0</span>
+            <span class="stat-label">Server locations</span>
+          </div>
+          <div class="stat" role="listitem">
+            <span class="stat-number" data-count="10" data-prefix="€">0</span>
+            <span class="stat-label">From / month</span>
+          </div>
+          <div class="stat" role="listitem">
+            <span class="stat-number" data-count="30" data-suffix="%">0</span>
+            <span class="stat-label">Max long-term discount</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" aria-hidden="true">
+        <div class="server-illustration">
+          <div class="server-rack">
+            <div class="rack-unit"><span class="rack-led"></span><span class="rack-lines"></span></div>
+            <div class="rack-unit"><span class="rack-led"></span><span class="rack-lines"></span></div>
+            <div class="rack-unit"><span class="rack-led"></span><span class="rack-lines"></span></div>
+            <div class="rack-unit"><span class="rack-led"></span><span class="rack-lines"></span></div>
+          </div>
+          <div class="signal-rings">
+            <span class="ring r1"></span>
+            <span class="ring r2"></span>
+            <span class="ring r3"></span>
+          </div>
+          <div class="orbit-node n1">🇩🇪</div>
+          <div class="orbit-node n2">🇮🇹</div>
+          <div class="orbit-node n3">🇵🇱</div>
+          <div class="orbit-node n4">🇪🇸</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true"><span></span>Scroll</div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">What you get in the room</p>
+        <h2>Everything a serious room needs, <span class="text-gradient">packed into one bot.</span></h2>
+        <p class="section-sub">No add-ons to hunt for. Every rental includes the full feature set below.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="glass-card feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <h3>24/7 Bot Uptime</h3>
+          <p>Your room stays online 24 hours a day, 7 days a week — no shutting down between matches.</p>
+        </article>
+
+        <article class="glass-card feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+          </div>
+          <h3>Live Player Stats &amp; Chat</h3>
+          <p>Player stats and team chat are built right into the room — no separate tools required.</p>
+        </article>
+
+        <article class="glass-card feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          </div>
+          <h3>Private Master Password</h3>
+          <p>A unique master admin password generated just for you — full control of your room, always.</p>
+        </article>
+
+        <article class="glass-card feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 3 14h7l-1 8 11-14h-7l1-6z"/></svg>
+          </div>
+          <h3>Instant Auto-Admin</h3>
+          <p>Auto-admin is assigned to your admins the moment they join the room — zero manual setup.</p>
+        </article>
+
+        <article class="glass-card feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v12H6l-2 3z"/></svg>
+          </div>
+          <h3>Custom Room Identity</h3>
+          <p>Set your own room name and flag — make it recognizably yours across YU Futsal.</p>
+        </article>
+
+        <article class="glass-card feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h4l3-8 4 16 3-8h4"/></svg>
+          </div>
+          <h3>Adjustable Kickrate</h3>
+          <p>Tune the kickrate to whatever game speed suits your matches, from casual to competitive.</p>
+        </article>
+
+        <article class="glass-card feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+          </div>
+          <h3>Exclusive Discord Role</h3>
+          <p>Get a special role on the HAXHOST Discord server, reserved for active room owners.</p>
+        </article>
+
+        <article class="glass-card feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg>
+          </div>
+          <h3>Betting &amp; Extra Commands</h3>
+          <p>Unlock bonus bot commands — including in-room betting — and much more.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section class="section section-alt" id="pricing">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">One price, everything included</p>
+        <h2>Rent longer, <span class="text-gradient">save more.</span></h2>
+        <p class="section-sub">Every plan is the same fully-loaded room — one flat base rate of €10/month, with an automatic discount the longer you commit.</p>
+      </div>
+
+      <div class="pricing-toggle reveal" role="group" aria-label="Pricing display mode">
+        <span class="toggle-label" id="toggleLabelMonthly">Monthly equivalent</span>
+        <button class="switch" id="priceToggle" role="switch" aria-checked="false" aria-labelledby="toggleLabelMonthly toggleLabelTotal">
+          <span class="switch-knob"></span>
+        </button>
+        <span class="toggle-label" id="toggleLabelTotal">Total billed</span>
+      </div>
+
+      <div class="pricing-grid">
+
+        <article class="glass-card plan-card reveal">
+          <div class="plan-head">
+            <h3>Starter</h3>
+            <p class="plan-desc">1 month rental</p>
+          </div>
+          <div class="plan-price">
+            <span class="price-currency">€</span>
+            <span class="price-amount" data-monthly="10" data-total="10">10</span>
+            <span class="price-period">/mo</span>
+          </div>
+          <p class="plan-savings">No discount — pay as you go</p>
+          <ul class="plan-features">
+            <li>Full room, 1 room</li>
+            <li>24/7 bot uptime</li>
+            <li>Choice of 4 EU locations</li>
+            <li>All room features included</li>
+          </ul>
+          <button type="button" class="btn btn-outline btn-block ripple js-checkout" data-plan="Starter" data-duration="1 Month" data-price="10">Reserve this room</button>
+        </article>
+
+        <article class="glass-card plan-card reveal">
+          <div class="plan-head">
+            <h3>Growth</h3>
+            <p class="plan-desc">3 month rental</p>
+          </div>
+          <div class="plan-price">
+            <span class="price-currency">€</span>
+            <span class="price-amount" data-monthly="9" data-total="27">9</span>
+            <span class="price-period">/mo</span>
+          </div>
+          <p class="plan-savings">10% off · €27 billed every 3 months</p>
+          <ul class="plan-features">
+            <li>Full room, 1 room</li>
+            <li>24/7 bot uptime</li>
+            <li>Choice of 4 EU locations</li>
+            <li>All room features included</li>
+          </ul>
+          <button type="button" class="btn btn-outline btn-block ripple js-checkout" data-plan="Growth" data-duration="3 Months" data-price="27">Reserve this room</button>
+        </article>
+
+        <article class="glass-card plan-card plan-popular reveal">
+          <span class="popular-badge">Most Popular</span>
+          <div class="plan-head">
+            <h3>Pro</h3>
+            <p class="plan-desc">6 month rental</p>
+          </div>
+          <div class="plan-price">
+            <span class="price-currency">€</span>
+            <span class="price-amount" data-monthly="8" data-total="48">8</span>
+            <span class="price-period">/mo</span>
+          </div>
+          <p class="plan-savings">20% off · €48 billed every 6 months</p>
+          <ul class="plan-features">
+            <li>Full room, 1 room</li>
+            <li>24/7 bot uptime</li>
+            <li>Choice of 4 EU locations</li>
+            <li>All room features included</li>
+            <li>Priority Discord support</li>
+          </ul>
+          <button type="button" class="btn btn-glow btn-block ripple js-checkout" data-plan="Pro" data-duration="6 Months" data-price="48">Reserve this room</button>
+        </article>
+
+        <article class="glass-card plan-card reveal">
+          <span class="popular-badge badge-alt">Best Value</span>
+          <div class="plan-head">
+            <h3>Elite</h3>
+            <p class="plan-desc">12 month rental</p>
+          </div>
+          <div class="plan-price">
+            <span class="price-currency">€</span>
+            <span class="price-amount" data-monthly="7" data-total="84">7</span>
+            <span class="price-period">/mo</span>
+          </div>
+          <p class="plan-savings">30% off · €84 billed every 12 months</p>
+          <ul class="plan-features">
+            <li>Full room, 1 room</li>
+            <li>24/7 bot uptime</li>
+            <li>Choice of 4 EU locations</li>
+            <li>All room features included</li>
+            <li>Priority Discord support</li>
+            <li>Locked-in lowest rate</li>
+          </ul>
+          <button type="button" class="btn btn-outline btn-block ripple js-checkout" data-plan="Elite" data-duration="12 Months" data-price="84">Reserve this room</button>
+        </article>
+
+      </div>
+
+      <p class="pricing-footnote reveal">Ask on Discord for custom durations or multi-room bundles. Pay via PayPal, PSN Gift Card, or Steam Trade.</p>
+    </div>
+  </section>
+
+  <!-- ============ WHY CHOOSE US ============ -->
+  <section class="section" id="why">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Why choose us</p>
+        <h2>Built by players, <span class="text-gradient">run for players.</span></h2>
+      </div>
+
+      <div class="why-grid">
+        <article class="why-card reveal">
+          <div class="why-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 21 6v6c0 5-3.8 8.4-9 10-5.2-1.6-9-5-9-10V6z"/></svg>
+          </div>
+          <h3>Zero Downtime Guarantee</h3>
+          <p>The bot runs around the clock. Your room doesn't vanish mid-match — ever.</p>
+        </article>
+
+        <article class="why-card reveal">
+          <div class="why-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18"/></svg>
+          </div>
+          <h3>4 EU Locations, Your Choice</h3>
+          <p>Pick the server closest to your players for the lowest possible ping.</p>
+        </article>
+
+        <article class="why-card reveal">
+          <div class="why-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
+          </div>
+          <h3>Flexible Payment</h3>
+          <p>Pay with PayPal, a PSN Gift Card, or Steam Trade — whatever's easiest for you.</p>
+        </article>
+
+        <article class="why-card reveal">
+          <div class="why-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+          </div>
+          <h3>Long-Term Savings</h3>
+          <p>Automatic discounts up to 30% off the longer you rent — no coupon codes needed.</p>
+        </article>
+
+        <article class="why-card reveal">
+          <div class="why-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M2 21c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="18" cy="9" r="2.3"/></svg>
+          </div>
+          <h3>Community-Driven</h3>
+          <p>Built specifically for the YU Futsal community, with a Discord role for room owners.</p>
+        </article>
+
+        <article class="why-card reveal">
+          <div class="why-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 3 14h7l-1 8 11-14h-7z"/></svg>
+          </div>
+          <h3>Reserved in Minutes</h3>
+          <p>Message us on Discord, pick a duration, and your room is live — no long setup process.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVER LOCATIONS ============ -->
+  <section class="section section-alt" id="locations">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Server locations</p>
+        <h2>Choose where your room <span class="text-gradient">lives.</span></h2>
+        <p class="section-sub">A closer location means lower ping for your players. Tap a marker to see its status.</p>
+      </div>
+
+      <div class="map-wrap reveal">
+        <div class="map-panel glass-card">
+          <svg class="europe-map" viewBox="0 0 400 400" aria-hidden="true">
+            <defs>
+              <radialGradient id="mapGlow" cx="50%" cy="50%" r="60%">
+                <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+              </radialGradient>
+              <pattern id="dotGrid" width="18" height="18" patternUnits="userSpaceOnUse">
+                <circle cx="1" cy="1" r="1" fill="rgba(167,139,250,0.18)"/>
+              </pattern>
+            </defs>
+            <rect x="0" y="0" width="400" height="400" fill="url(#dotGrid)"/>
+            <circle cx="200" cy="200" r="180" fill="url(#mapGlow)"/>
+            <!-- connecting lines from hub to each node -->
+            <g class="map-lines" stroke="url(#navGradMap)" stroke-width="1.2" fill="none" opacity="0.5">
+              <path id="lineFR" d="M200,200 C210,170 215,150 214,132"/>
+              <path id="lineIT" d="M200,200 C215,220 224,240 228,256"/>
+              <path id="linePL" d="M200,200 C230,180 250,160 262,140"/>
+              <path id="lineES" d="M200,200 C160,220 130,240 108,258"/>
+            </g>
+            <defs>
+              <linearGradient id="navGradMap" x1="0" y1="0" x2="400" y2="400">
+                <stop offset="0" stop-color="#a78bfa"/>
+                <stop offset="1" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+            <circle cx="200" cy="200" r="6" fill="#38bdf8"/>
+          </svg>
+
+          <button class="map-marker" style="top:33%; left:53%;" data-loc="frankfurt" aria-label="Frankfurt, Germany server">
+            <span class="marker-pulse"></span><span class="marker-dot"></span>
+          </button>
+          <button class="map-marker" style="top:64%; left:57%;" data-loc="italy" aria-label="Italy server">
+            <span class="marker-pulse"></span><span class="marker-dot"></span>
+          </button>
+          <button class="map-marker" style="top:35%; left:65%;" data-loc="poland" aria-label="Poland server">
+            <span class="marker-pulse"></span><span class="marker-dot"></span>
+          </button>
+          <button class="map-marker" style="top:65%; left:27%;" data-loc="spain" aria-label="Spain server">
+            <span class="marker-pulse"></span><span class="marker-dot"></span>
+          </button>
+        </div>
+
+        <div class="location-list" id="locationList">
+          <button class="location-card active" data-loc="frankfurt">
+            <span class="loc-flag">🇩🇪</span>
+            <span class="loc-info">
+              <span class="loc-name">Frankfurt</span>
+              <span class="loc-status status-ok">✓ Approved</span>
+            </span>
+            <span class="loc-ping">~20–40ms EU</span>
+          </button>
+          <button class="location-card" data-loc="italy">
+            <span class="loc-flag">🇮🇹</span>
+            <span class="loc-info">
+              <span class="loc-name">Italy</span>
+              <span class="loc-status status-ok">✓ Approved</span>
+            </span>
+            <span class="loc-ping">~30–50ms EU</span>
+          </button>
+          <button class="location-card" data-loc="poland">
+            <span class="loc-flag">🇵🇱</span>
+            <span class="loc-info">
+              <span class="loc-name">Poland</span>
+              <span class="loc-status status-warn">⚠ Sometimes sold out</span>
+            </span>
+            <span class="loc-ping">~25–45ms EU</span>
+          </button>
+          <button class="location-card" data-loc="spain">
+            <span class="loc-flag">🇪🇸</span>
+            <span class="loc-info">
+              <span class="loc-name">Spain</span>
+              <span class="loc-status status-warn">⚠ Sometimes sold out</span>
+            </span>
+            <span class="loc-ping">~40–60ms EU</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="section" id="reviews">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">From the pitch</p>
+        <h2>Trusted by <span class="text-gradient">room owners</span> across YU Futsal.</h2>
+      </div>
+
+      <div class="reviews-grid">
+        <article class="glass-card review-card reveal">
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="review-text">Our room hasn't dropped once since we switched. Auto-admin for our mods alone saved us so much hassle before matches.</p>
+          <div class="review-author">
+            <span class="author-avatar">RM</span>
+            <span>
+              <span class="author-name">Room Owner, Division 2</span>
+              <span class="author-role">Frankfurt server</span>
+            </span>
+          </div>
+        </article>
+
+        <article class="glass-card review-card reveal">
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="review-text">Picked the Italy location for lower ping and it made a real difference for our squad. Setup on Discord took minutes.</p>
+          <div class="review-author">
+            <span class="author-avatar">DK</span>
+            <span>
+              <span class="author-name">Team Captain</span>
+              <span class="author-role">Italy server</span>
+            </span>
+          </div>
+        </article>
+
+        <article class="glass-card review-card reveal">
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="review-text">Went straight for the 12-month plan once I did the math on the discount. Stats and team chat built in is a nice touch too.</p>
+          <div class="review-author">
+            <span class="author-avatar">NV</span>
+            <span>
+              <span class="author-name">Community Admin</span>
+              <span class="author-role">Poland server</span>
+            </span>
+          </div>
+        </article>
+
+        <article class="glass-card review-card reveal">
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="review-text">Our custom room name and flag make us instantly recognizable in the lobby list. Small detail, big difference.</p>
+          <div class="review-author">
+            <span class="author-avatar">JL</span>
+            <span>
+              <span class="author-name">Room Owner</span>
+              <span class="author-role">Spain server</span>
+            </span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section section-alt" id="faq">
+    <div class="container container-narrow">
+      <div class="section-head reveal">
+        <p class="eyebrow">Questions</p>
+        <h2>Frequently asked <span class="text-gradient">questions.</span></h2>
+      </div>
+
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>How does the long-term discount work?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <p>A discount applies automatically the longer you rent: 10% off for 3 months (€27), 20% off for 6 months (€48), and 30% off for 12 months (€84). The base rate is always €10/month.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Which server location should I choose?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <p>Pick whichever is closest to most of your players. Frankfurt and Italy are always approved and available; Poland and Spain are popular and can occasionally sell out — ask on Discord for current availability.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>What is the master admin password for?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <p>Every room gets its own unique master admin password, giving you full, exclusive control over your room's settings and moderation.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>How does auto-admin work for my mods?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <p>Auto-admin is assigned instantly the moment your designated admins join the room — no manual promotion needed before every match.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Can I customize my room's name and flag?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes — your room name and flag are yours to choose, so your room is instantly recognizable in the public lobby list.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>What payment methods do you accept?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <p>We accept PayPal, PSN Gift Cards, and Steam Trade. Reach out on Discord to confirm details and complete your reservation.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>How do I actually reserve a room?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <p>Pick a plan above, join our Discord, and confirm your location and duration with us there. Your room is set up right after payment.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact-panel glass-card reveal">
+        <div class="contact-copy">
+          <p class="eyebrow">Get started</p>
+          <h2>See you on <span class="text-gradient">the pitch.</span></h2>
+          <p class="section-sub">Test your ping in the official 🇷🇸 YU Futsal ® public rooms, or contact us directly on Discord to rent your room.</p>
+
+          <div class="contact-links">
+            <a href="https://www.haxball.com/play" target="_blank" rel="noopener" class="btn btn-glow ripple">Test Your Ping</a>
+            <a href="https://discord.gg/vzhsUKkSJF" target="_blank" rel="noopener" class="btn btn-outline ripple">Discord: bleverkusen</a>
+          </div>
+
+          <div class="payment-methods">
+            <span class="payment-label">Pay directly:</span>
+            <a href="http://www.paypal.com/paypalme/leverkusenRS" target="_blank" rel="noopener">PayPal</a>
+            <a href="https://www.g2a.com/playstation-network-gift-card-10-usd-psn-key-united-states-i10000067097019" target="_blank" rel="noopener">PSN Gift Card</a>
+            <a href="https://steamcommunity.com/id/cofimaslisa/" target="_blank" rel="noopener">Steam Trade</a>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row">
+            <label for="cName">Name</label>
+            <input type="text" id="cName" name="name" required autocomplete="name" placeholder="Your in-game name">
+          </div>
+          <div class="form-row">
+            <label for="cDiscord">Discord tag</label>
+            <input type="text" id="cDiscord" name="discord" required placeholder="username">
+          </div>
+          <div class="form-row">
+            <label for="cLocation">Preferred location</label>
+            <select id="cLocation" name="location">
+              <option value="frankfurt">🇩🇪 Frankfurt</option>
+              <option value="italy">🇮🇹 Italy</option>
+              <option value="poland">🇵🇱 Poland</option>
+              <option value="spain">🇪🇸 Spain</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="cMessage">Message</label>
+            <textarea id="cMessage" name="message" rows="3" placeholder="Tell us about your room"></textarea>
+          </div>
+          <button type="submit" class="btn btn-glow btn-block ripple">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2 L25 8 V20 L14 26 L3 20 V8 Z" stroke="url(#navGrad)" stroke-width="1.6"/>
+            <path d="M14 8 L19 11 V17 L14 20 L9 17 V11 Z" fill="url(#navGrad)" opacity="0.85"/>
+          </svg>
+        </span>
+        <span class="brand-name">HAX<span>HOST</span></span>
+      </a>
+      <p>Haxball, cheap, best. Reliable 24/7 room hosting for the YU Futsal community.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="#features">What You Get</a>
+      <a href="#locations">Locations</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Locations</h4>
+      <span>🇩🇪 Frankfurt</span>
+      <span>🇮🇹 Italy</span>
+      <span>🇵🇱 Poland</span>
+      <span>🇪🇸 Spain</span>
+    </div>
+
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <a href="https://discord.gg/vzhsUKkSJF" target="_blank" rel="noopener">Discord</a>
+      <a href="https://www.haxball.com/play" target="_blank" rel="noopener">Test Ping</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© 2026 HAXHOST — YU Futsal. Haxball, cheap, best.</p>
+    <a href="https://discord.gg/vzhsUKkSJF" target="_blank" rel="noopener">discord.gg/vzhsUKkSJF</a>
+  </div>
+</footer>
+
+<!-- ============ CHECKOUT MODAL ============ -->
+<div class="modal-overlay" id="checkoutOverlay" hidden>
+  <div class="modal-panel glass-card" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <button class="modal-close" id="checkoutClose" aria-label="Close checkout">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <p class="eyebrow" id="checkoutEyebrow">Secure checkout</p>
+    <h3 id="checkoutTitle">Reserve your room</h3>
+
+    <div class="checkout-summary">
+      <div class="checkout-plan">
+        <span class="checkout-plan-name" id="checkoutPlanName">Pro</span>
+        <span class="checkout-plan-duration" id="checkoutPlanDuration">6 Months</span>
+      </div>
+      <div class="checkout-price">
+        <span class="price-currency">€</span><span id="checkoutPrice">48</span>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label for="checkoutLocation">Preferred server location</label>
+      <select id="checkoutLocation">
+        <option value="frankfurt">🇩🇪 Frankfurt</option>
+        <option value="italy">🇮🇹 Italy</option>
+        <option value="poland">🇵🇱 Poland</option>
+        <option value="spain">🇪🇸 Spain</option>
+      </select>
+    </div>
+
+    <div class="checkout-paypal">
+      <div id="paypal-button-container"></div>
+      <p class="checkout-fallback" id="checkoutFallback" hidden>
+        Online payment isn't available right now.
+        <a href="https://discord.gg/vzhsUKkSJF" target="_blank" rel="noopener">Reserve on Discord instead →</a>
+      </p>
+    </div>
+
+    <p class="checkout-alt">
+      Prefer PSN Gift Card or Steam Trade? <a href="#contact" id="checkoutAltLink">Contact us instead →</a>
+    </p>
+    <p class="checkout-secure">🔒 Payments are processed securely by PayPal. HAXHOST never sees your card details.</p>
+  </div>
+</div>
+
+<!-- ============ SCROLL TO TOP ============ -->
+<button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
